@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Details top bar, pinned over the page: back and favorite sit on dark discs so they read over
+    any artwork; the bar turns solid and shows the title once the header scrolls away.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/detailsTopBar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/details_top_bar_height"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp">
+
+    <ImageButton
+        android:id="@+id/backButton"
+        style="@style/DetailsTopBarButton"
+        android:layout_gravity="start|center_vertical"
+        android:contentDescription="@string/abc_action_bar_up_description"
+        android:src="@drawable/ic_arrow_back" />
+
+    <TextView
+        android:id="@+id/topBarTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="56dp"
+        android:layout_marginEnd="56dp"
+        android:alpha="0"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="@color/white"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        tools:alpha="1"
+        tools:text="Frieren: Beyond Journey’s End" />
+
+    <ImageButton
+        android:id="@+id/favoriteButton"
+        style="@style/DetailsTopBarButton"
+        android:layout_gravity="end|center_vertical"
+        android:contentDescription="@string/favorite"
+        android:src="@drawable/ic_favorite_uncomplete" />
+</FrameLayout>

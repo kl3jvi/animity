@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="title"
+            type="String" />
+
+        <variable
+            name="status"
+            type="String" />
+
+        <variable
+            name="progress"
+            type="int" />
+
+        <variable
+            name="showProgress"
+            type="boolean" />
+
+        <variable
+            name="playable"
+            type="boolean" />
+
+        <variable
+            name="showActions"
+            type="boolean" />
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+
+        <variable
+            name="actionsListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <!-- A downloaded (or downloading) episode; tapping a finished one plays it. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="@{playable}"
+        android:focusable="@{playable}"
+        android:gravity="center_vertical"
+        android:minHeight="72dp"
+        android:onClick="@{playable ? clickListener : null}"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:alpha="@{playable ? 1f : 0.4f}"
+            android:background="@drawable/play_badge_bg"
+            android:backgroundTint="@color/button_secondary"
+            android:importantForAccessibility="no"
+            android:padding="10dp"
+            android:src="@drawable/ic_baseline_play_arrow_24"
+            app:tint="@color/white" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{title}"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@{status}"
+                android:textColor="@color/gray_selected"
+                android:textSize="13sp" />
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:indeterminate="@{progress &lt; 0}"
+                android:max="100"
+                android:progress="@{progress &lt; 0 ? 0 : progress}"
+                android:visibility="@{showProgress ? View.VISIBLE : View.GONE}"
+                app:indicatorColor="@color/white"
+                app:trackColor="@color/button_secondary"
+                app:trackCornerRadius="2dp"
+                app:trackThickness="3dp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/download_actions"
+            android:onClick="@{actionsListener}"
+            android:src="@drawable/ic_more"
+            android:visibility="@{showActions ? View.VISIBLE : View.GONE}"
+            app:tint="@color/grayTextColor" />
+    </LinearLayout>
+</layout>

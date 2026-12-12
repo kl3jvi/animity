@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--CoverImageView attrs-->
+    <declare-styleable name="FeedItem">
+        <attr name="android:orientation" />
+    </declare-styleable>
+
+    <declare-styleable name="DoubleTapPlayerView">
+        <attr name="dtpv_controller" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="EliteNavView">
+        <attr name="cornerRadius" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="EpisodeDownloadView">
+        <attr name="downloadState" format="enum">
+            <enum name="not_downloaded" value="0" />
+            <enum name="downloading" value="1" />
+            <enum name="downloaded" value="2" />
+        </attr>
+    </declare-styleable>
+</resources>

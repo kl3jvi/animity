@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/tab_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/dp_10"
+    android:paddingTop="@dimen/dp_20"
+    android:paddingEnd="@dimen/dp_10"
+    android:paddingBottom="@dimen/dp_20">
+
+    <TextView
+        android:id="@+id/day_of_week"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/week_day_text_selector"
+        android:textSize="14sp"
+        tools:text="MON" />
+
+    <TextView
+        android:id="@+id/date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/week_day_text_selector"
+        android:textSize="18sp"
+        tools:text="21" />
+</LinearLayout>

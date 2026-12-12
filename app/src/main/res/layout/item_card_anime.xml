@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="animeInfo"
+            type="com.kl3jvi.animity.domain.model.AniListMedia" />
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+
+        <!-- Title under the poster. Home rows leave it off (poster-only); grids turn it on. -->
+        <variable
+            name="isVisible"
+            type="boolean" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="@dimen/card_poster_width"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="12dp"
+        android:onClick="@{clickListener}"
+        android:orientation="vertical">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/card_poster_height"
+            android:foreground="?selectableItemBackground"
+            app:cardBackgroundColor="@color/darkBlue"
+            app:cardCornerRadius="4dp"
+            app:cardElevation="0dp">
+
+            <ImageView
+                android:id="@+id/imageView_cover"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@{animeInfo.title.userPreferred}"
+                android:scaleType="centerCrop"
+                app:image="@{animeInfo.coverImage.large}"
+                tools:src="@tools:sample/backgrounds/scenic[1]" />
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/textView_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:lines="2"
+            android:paddingTop="8dp"
+            android:text="@{animeInfo.title.userPreferred}"
+            android:textColor="@color/textColor"
+            android:textSize="13sp"
+            android:visibility="@{isVisible}"
+            tools:text="Sample name" />
+    </LinearLayout>
+</layout>

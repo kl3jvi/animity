@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+
+        <variable
+            name="vm"
+            type="com.kl3jvi.animity.ui.fragments.details.animeDetails.DetailsViewModel" />
+
+        <variable
+            name="imageUrl"
+            type="String" />
+
+        <variable
+            name="animeDetails"
+            type="com.kl3jvi.animity.domain.model.AniListMedia" />
+
+        <variable
+            name="showTitle"
+            type="Boolean" />
+
+        <variable
+            name="isFiller"
+            type="Boolean" />
+
+        <variable
+            name="downloadStatus"
+            type="String" />
+
+        <variable
+            name="showButton"
+            type="Boolean" />
+
+        <variable
+            name="episodeInfo"
+            type="com.kl3jvi.animity.data.model.ui_models.EpisodeModel" />
+
+    </data>
+
+    <LinearLayout
+        android:id="@+id/episode_holder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:onClick="@{clickListener}"
+        android:orientation="horizontal"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <FrameLayout
+            android:layout_width="148dp"
+            android:layout_height="84dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/episode_poster"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/button_secondary"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:image="@{imageUrl}"
+                app:shapeAppearanceOverlay="@style/EpisodeThumbShape" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:background="@drawable/play_badge_bg"
+                android:importantForAccessibility="no"
+                android:padding="6dp"
+                android:src="@drawable/ic_baseline_play_arrow_24"
+                app:tint="@color/white" />
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/episode_progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="8dp"
+                android:progress="@{episodeInfo.percentage}"
+                android:visibility="@{episodeInfo.percentage > 0}"
+                app:indicatorColor="@color/white"
+                app:trackColor="@color/videoProgress"
+                app:trackCornerRadius="2dp"
+                app:trackThickness="3dp"
+                tools:progress="50" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:letterSpacing="0.06"
+                    android:text="@{String.valueOf(episodeInfo.episodeNumber).replace(`EP`,`Episode`)}"
+                    android:textAllCaps="true"
+                    android:textColor="@color/gray_selected"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="@{showTitle}"
+                    tools:text="Episode 1" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/filler_pill_bg"
+                    android:letterSpacing="0.06"
+                    android:paddingStart="6dp"
+                    android:paddingTop="1dp"
+                    android:paddingEnd="6dp"
+                    android:paddingBottom="1dp"
+                    android:text="@string/filler"
+                    android:textAllCaps="true"
+                    android:textColor="@color/grayTextColor"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:visibility="@{isFiller}" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/episode_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="@{showTitle ? episodeInfo.episodeName : String.valueOf(episodeInfo.episodeNumber).replace(`EP`,`Episode`)}"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="An Unwanted Repayment" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@{downloadStatus}"
+                android:textColor="@color/gray_selected"
+                android:textSize="12sp"
+                android:visibility="@{downloadStatus != null}" />
+        </LinearLayout>
+
+        <ImageButton
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/download"
+            android:onClick="@{() -> vm.downloadEpisode(episodeInfo,animeDetails)}"
+            android:padding="10dp"
+            android:src="@drawable/download_icon_selector"
+            android:visibility="@{showButton}"
+            app:tint="@color/grayTextColor" />
+    </LinearLayout>
+</layout>

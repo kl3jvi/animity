@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- My List editor: status, episode progress and score, saved to AniList. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/my_list"
+        android:textColor="@color/white"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/animeTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/grayTextColor"
+        android:textSize="14sp"
+        tools:text="Frieren: Beyond Journey's End" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="-20dp"
+        android:clipToPadding="false"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/statusChips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:chipSpacingHorizontal="8dp"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/statusWatching"
+                style="@style/SortChip"
+                android:text="@string/watching" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/statusPlanning"
+                style="@style/SortChip"
+                android:text="@string/planning" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/statusCompleted"
+                style="@style/SortChip"
+                android:text="@string/completed" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/statusRewatching"
+                style="@style/SortChip"
+                android:text="@string/rewatching" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/statusPaused"
+                style="@style/SortChip"
+                android:text="@string/paused" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/statusDropped"
+                style="@style/SortChip"
+                android:text="@string/dropped" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/my_list_episodes"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/progressMinus"
+            style="@style/StepperButton"
+            android:contentDescription="@string/my_list_episodes"
+            app:icon="@drawable/ic_remove_24" />
+
+        <TextView
+            android:id="@+id/progressValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minWidth="84dp"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="5 / 12" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/progressPlus"
+            style="@style/StepperButton"
+            android:contentDescription="@string/my_list_episodes"
+            app:icon="@drawable/ic_add_24" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/my_list_score"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/scoreValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            tools:text="8.5" />
+    </LinearLayout>
+
+    <com.google.android.material.slider.Slider
+        android:id="@+id/scoreSlider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:stepSize="0.5"
+        android:valueFrom="0"
+        android:valueTo="10"
+        app:labelBehavior="gone"
+        app:thumbColor="@color/white"
+        app:tickVisible="false"
+        app:trackColorActive="@color/white"
+        app:trackColorInactive="@color/button_secondary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/saveButton"
+        style="@style/HeroPrimaryButton"
+        android:layout_width="match_parent"
+        android:layout_marginTop="16dp"
+        android:text="@string/my_list_save" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/removeButton"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/my_list_remove"
+        android:textAllCaps="false"
+        android:textColor="@color/grayTextColor" />
+</LinearLayout>

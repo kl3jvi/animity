@@ -1,0 +1,12 @@
+# Copy to local.properties (never commit that file).
+sdk.dir=/path/to/Android/sdk
+
+# AniList API client: https://anilist.co/settings/developer
+anilistId=
+redirectUri=
+secretKey=
+
+# Release signing (optional; debug builds do not need these)
+storePassword=
+keyPassword=
+storeKey.alias=

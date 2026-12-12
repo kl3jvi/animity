@@ -1,0 +1,10 @@
+rules_version = '2';
+// The app never talks to Firestore directly. donations and entitlements are read and written only
+// by the Cloud Functions (Admin SDK bypasses these rules). Deny everything else: donations hold emails.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

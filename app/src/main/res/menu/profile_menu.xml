@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_airing_schedule"
+        android:icon="@drawable/baseline_schedule_24"
+        android:title="@string/airing_schedule"
+        app:showAsAction="ifRoom" />
+
+    <!-- Settings holds Log Out too. -->
+    <item
+        android:id="@+id/action_settings"
+        android:icon="@drawable/ic_player_settings"
+        android:title="@string/settings"
+        app:showAsAction="ifRoom" />
+</menu>

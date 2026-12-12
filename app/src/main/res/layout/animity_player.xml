@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/video_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:animation_enabled="true"
+        app:controller_layout_id="@layout/animity_player_controller"
+        app:hide_on_touch="true"
+        app:resize_mode="fit"
+        app:show_buffering="when_playing"
+        app:show_timeout="3500"
+        app:use_artwork="true" />
+
+</FrameLayout>

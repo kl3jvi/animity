@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="backgroundImage"
+            type="String" />
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+
+        <variable
+            name="userData"
+            type="com.kl3jvi.animity.data.model.ui_models.User" />
+
+        <variable
+            name="state"
+            type="String" />
+
+        <variable
+            name="textState"
+            type="String" />
+
+        <variable
+            name="followButtonShow"
+            type="com.kl3jvi.animity.ui.fragments.profile.my.ProfileType" />
+    </data>
+
+    <!-- Profile header: full-bleed banner, overlapping avatar, name, stats, about, follow. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="272dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:image="@{backgroundImage}"
+                tools:srcCompat="@tools:sample/backgrounds/scenic" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:background="@drawable/hero_top_scrim" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginTop="60dp"
+                android:background="@drawable/hero_bottom_scrim" />
+
+            <!-- Straddles the banner's bottom edge: 220dp banner, 104dp avatar, 52dp below it. -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:layout_width="104dp"
+                android:layout_height="104dp"
+                android:layout_gravity="bottom|start"
+                android:layout_marginStart="16dp"
+                android:background="@color/button_secondary"
+                android:contentDescription="@{userData.name}"
+                android:padding="2dp"
+                android:scaleType="centerCrop"
+                app:image="@{userData.avatar.large}"
+                app:shapeAppearanceOverlay="@style/CircleImage"
+                app:strokeColor="@color/colorPrimary"
+                app:strokeWidth="4dp"
+                tools:src="@tools:sample/avatars" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <TextView
+                android:id="@+id/username"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:ellipsize="end"
+                android:letterSpacing="-0.02"
+                android:maxLines="1"
+                android:text="@{userData.name}"
+                android:textColor="@color/white"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                tools:text="kl3jvii" />
+
+            <TextView
+                android:id="@+id/follow_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@{textState}"
+                android:textColor="@color/grayTextColor"
+                android:textSize="14sp"
+                android:visibility="@{textState == null || textState.isEmpty() ? View.GONE : View.VISIBLE}"
+                tools:text="kl3jvii follows you" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal">
+
+                <include
+                    layout="@layout/view_profile_stat"
+                    app:label="@{@string/profile_stat_anime}"
+                    app:value="@{userData.stats.countText()}" />
+
+                <include
+                    layout="@layout/view_profile_stat"
+                    app:label="@{@string/profile_stat_episodes}"
+                    app:value="@{userData.stats.episodesText()}" />
+
+                <include
+                    layout="@layout/view_profile_stat"
+                    app:label="@{@string/profile_stat_days}"
+                    app:value="@{userData.stats.daysText()}" />
+
+                <include
+                    layout="@layout/view_profile_stat"
+                    app:label="@{@string/profile_stat_mean_score}"
+                    app:value="@{userData.stats.meanScoreText()}" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/following_state"
+                style="@style/HeroPrimaryButton"
+                profileTypeVisibility="@{followButtonShow}"
+                android:layout_width="match_parent"
+                android:layout_marginTop="20dp"
+                android:onClick="@{clickListener}"
+                android:text="@{state}"
+                tools:text="Follow" />
+
+            <com.ms.square.android.expandabletextview.ExpandableTextView
+                android:id="@+id/expand_text_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@{userData.about}"
+                android:visibility="@{userData.about.isEmpty() ? View.GONE : View.VISIBLE}"
+                app:animDuration="200"
+                app:maxCollapsedLines="3">
+
+                <TextView
+                    android:id="@id/expandable_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="2sp"
+                    android:textColor="@color/grayTextColor"
+                    android:textSize="14sp" />
+
+                <ImageButton
+                    android:id="@id/expand_collapse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:background="@android:color/transparent"
+                    android:padding="3dp" />
+            </com.ms.square.android.expandabletextview.ExpandableTextView>
+        </LinearLayout>
+    </LinearLayout>
+</layout>

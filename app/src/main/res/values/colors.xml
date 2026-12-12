@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimaryLight">#0B0B0D</color>
+    <color name="colorPrimary">#0B0B0D</color>
+    <color name="colorPrimaryDark">#000000</color>
+
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="recycler_anime_title">#212121</color>
+    <color name="recycler_anime_type">#808080</color>
+    <color name="background_color">#1C1C20</color>
+
+    <color name="textColor">#e9eaee</color> <!--FFF-->
+    <color name="grayTextColor">#C0C7CC</color> <!-- 5e5f62-->
+    <color name="gray_selected">#8A8A8E</color>
+    <color name="transparent">#00000000</color>
+
+    <color name="itemBackground">#161616</color>
+    <color name="nav_tab">#9ba0a4</color>
+
+    <color name="iconGrayBackground">#262626</color>
+    <color name="video_ripple">#73FFFFFF</color>
+    <color name="darkBackground">#2B2C30</color>
+    <color name="primaryGrayBackground">#2B2C30</color> <!--0f0f10 0E0E10 303135 2B2C30-->
+    <color name="primaryBlackBackground">@color/colorPrimary</color>
+    <color name="colorProgress">#048a81</color>
+
+    <color name="green">#28a745</color>
+    <color name="blue">#007bff</color>
+    <color name="darkBlue">#1C1C20</color>
+    <color name="darkBlueTransparent">#DB1C1C20</color>
+    <color name="yellow">#FFC42E</color>
+    <color name="grey">#A7A7A9</color>
+
+    <color name="green_theme">#048a81</color>
+    <color name="teal_selected">@color/green_theme</color>
+    <color name="nav_bar_surface">#000000</color>
+    <color name="nav_bar_stroke">#1C1C20</color>
+    <color name="nav_indicator">#33048A81</color>
+    <color name="wrapper">#80048A81</color>
+    <color name="videoProgress">#66B5B5B5</color>
+
+    <color name="media_player_controls">#ffffff</color>
+    <color name="progress_color">#F44336</color>
+    <color name="media_player_controls_background">#60000000</color>
+    <color name="episode_bg">#4D1C1C1C</color>
+
+    <color name="dark_mode_bg">#15141F</color>
+    <color name="cardBackground">@color/darkBlue</color>
+    <color name="searchColorTransparent">#1AFF584C</color>
+
+    <color name="hero_scrim">#0B0B0D</color>
+    <color name="button_secondary">#2A2A2E</color>
+    <color name="rank_stroke">#5A5A60</color>
+
+    <color name="sheet_surface">#141417</color>
+</resources>

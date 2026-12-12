@@ -4,13 +4,12 @@ on:
   push:
     branches:
       - main
-      
 
 jobs:
   ktlint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Install ktlint
         run: |
           curl -sSLO "https://github.com/pinterest/ktlint/releases/download/0.42.1/ktlint"
@@ -22,7 +21,7 @@ jobs:
           ktlint -F --disabled_rules=no-wildcard-imports --reporter=checkstyle,output=build/ktlint-report.xml || true
         continue-on-error: true
       - name: Upload ktlint report
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v7
         with:
           name: ktlint-report
           path: build/ktlint-report.xml
@@ -32,11 +31,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
-      - name: Set up JDK 11
-        uses: actions/setup-java@v1
+        uses: actions/checkout@v7
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
         with:
-          java-version: 11
+          distribution: temurin
+          java-version: 17
 
       - name: Build Release
         run: ./gradlew assembleRelease -PversionName=$VERSION

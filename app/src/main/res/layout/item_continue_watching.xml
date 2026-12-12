@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Continue Watching card: poster with a play badge, how far along, and the next episode. -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.kl3jvi.animity.domain.model.ContinueWatching" />
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="@dimen/card_poster_width"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="12dp"
+        android:contentDescription="@{item.media.title.userPreferred}"
+        android:onClick="@{clickListener}"
+        android:orientation="vertical">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/card_poster_height"
+            android:foreground="?selectableItemBackground"
+            app:cardBackgroundColor="@color/darkBlue"
+            app:cardCornerRadius="4dp"
+            app:cardElevation="0dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:image="@{item.media.coverImage.large}"
+                tools:src="@tools:sample/backgrounds/scenic" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/hero_bottom_scrim" />
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="bottom|start"
+                android:layout_margin="8dp"
+                android:background="@drawable/play_badge_bg"
+                android:importantForAccessibility="no"
+                android:padding="6dp"
+                android:src="@drawable/ic_baseline_play_arrow_24"
+                app:tint="@color/white" />
+        </androidx.cardview.widget.CardView>
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:progress="@{item.percentWatched}"
+            android:visibility="@{item.percentWatched > 0}"
+            app:indicatorColor="@color/white"
+            app:trackColor="@color/button_secondary"
+            app:trackCornerRadius="2dp"
+            app:trackThickness="3dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:maxLines="1"
+            android:text="@{@string/continue_episode(item.nextEpisode)}"
+            android:textColor="@color/grayTextColor"
+            android:textSize="12sp"
+            tools:text="Episode 6" />
+    </LinearLayout>
+</layout>

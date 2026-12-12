@@ -1,0 +1,13 @@
+{
+  "name": "animity-extension-tools",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "run": "node run.mjs",
+    "index": "node build-index.mjs"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}

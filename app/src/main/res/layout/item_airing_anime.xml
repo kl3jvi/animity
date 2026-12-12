@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="animeInfo"
+            type="com.kl3jvi.animity.domain.model.AiringInfo" />
+
+
+        <variable
+            name="clickListener"
+            type="android.view.View.OnClickListener" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/imageView3"
+            android:layout_width="24dp"
+            android:layout_height="14dp"
+            app:tintImageBasedOnTime="@{animeInfo.time()}"
+            android:layout_marginStart="@dimen/dimen_16"
+            android:padding="4dp"
+            android:src="@drawable/squarish_dot"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textView"
+            android:textColor="@color/textColor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{animeInfo.time()}"
+            app:layout_constraintBottom_toBottomOf="@+id/imageView3"
+            app:layout_constraintStart_toEndOf="@+id/imageView3"
+            app:layout_constraintTop_toTopOf="@+id/imageView3"
+            tools:text="00:30" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/animeImage"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            app:image="@{animeInfo.media.coverImage.extraLarge}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/imageView3"
+            app:shapeAppearance="@style/ShapeAppearanceOverlay.MaterialCardView.Cut"
+            tools:src="@tools:sample/avatars" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="@dimen/dp_20"
+            app:layout_constraintBottom_toBottomOf="@+id/animeImage"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/animeImage"
+            app:layout_constraintTop_toTopOf="@+id/animeImage">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{animeInfo.media.title.userPreferred}"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{animeInfo.getEpisodeTitle()}"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <Button
+                style="@style/GreenButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_30"
+                android:onClick="@{clickListener}"
+                android:paddingEnd="14dp"
+                android:text="Watch Now"
+                app:icon="@drawable/ic_media_play" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

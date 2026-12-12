@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.fragments.downloads.DownloadFragment">
+
+    <!-- Top padding grows by the status bar height (DownloadFragment). -->
+    <TextView
+        android:id="@+id/downloadsTitle"
+        style="@style/PageTitle"
+        android:text="@string/title_downloads" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.airbnb.epoxy.EpoxyRecyclerView
+            android:id="@+id/downloadsList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp"
+            tools:listitem="@layout/item_downloads" />
+
+        <include
+            android:id="@+id/emptyState"
+            layout="@layout/view_empty_state" />
+    </FrameLayout>
+</LinearLayout>

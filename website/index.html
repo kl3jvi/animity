@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animity: an AniList client for Android</title>
+<meta name="description" content="Animity is a free, open source AniList client for Android. Browse each season, search every title and keep your list, progress and scores in sync.">
+<meta name="theme-color" content="#0B0B0D">
+<meta property="og:title" content="Animity: an AniList client for Android">
+<meta property="og:description" content="Browse, search and track anime on Android. Your list stays in sync with AniList."> 
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens taken from app/src/main/res/values/colors.xml */
+  :root {
+    --bg: #0B0B0D;          /* colorPrimary */
+    --sheet: #141417;       /* sheet_surface */
+    --surface: #1C1C20;     /* background_color, darkBlue */
+    --raised: #2A2A2E;      /* button_secondary */
+    --stroke: #2B2C30;      /* primaryGrayBackground */
+    --text: #E9EAEE;        /* textColor */
+    --muted: #A7A7A9;       /* grey */
+    --dim: #8A8A8E;         /* gray_selected */
+    --teal: #048A81;        /* green_theme */
+    --teal-soft: #048A8133; /* nav_indicator (#33048A81 in Android ARGB) */
+    --radius: 10px;
+    --wrap: min(1200px, calc(100vw - 48px));
+    --font: "Figtree", "Euclid Circular A", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); color: var(--text); font-family: var(--font); scroll-behavior: smooth; }
+  body { font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: var(--wrap); margin-inline: auto; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: var(--radius); z-index: 10; }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+  /* Nav: like the app's top bar, wordmark left, action right */
+  header { position: sticky; top: 0; z-index: 5; background: rgba(11, 11, 13, .82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--surface); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; letter-spacing: -.01em; }
+  .brand svg { width: 30px; height: 30px; border-radius: 8px; }
+  nav { display: flex; align-items: center; gap: 28px; font-weight: 500; color: var(--muted); }
+  nav a.link { position: relative; padding: 12px 0; }
+  nav a.link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+  nav a.link:hover { color: var(--text); }
+  nav a.link:hover::after { transform: scaleX(1); }
+
+  /* Buttons: the app's "Add to My List" bar and its white selected state */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: var(--radius); font-weight: 600; font-size: 17px; transition: transform .15s ease, background .2s ease, box-shadow .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn.primary { background: var(--text); color: var(--bg); }
+  .btn.primary:hover { background: #fff; box-shadow: 0 10px 30px -12px rgba(255, 255, 255, .4); }
+  .btn.tonal { background: var(--raised); color: var(--text); }
+  .btn.tonal:hover { background: #34343A; }
+  .btn.small { min-height: 44px; padding: 0 18px; font-size: 15px; }
+
+  /* Sections: one screen each */
+  section { min-height: calc(100svh - 68px); display: flex; align-items: center; padding: 72px 0; }
+  section + section { border-top: 1px solid var(--surface); }
+  h1, h2 { font-weight: 700; letter-spacing: -.025em; line-height: 1.05; }
+  h1 { font-size: clamp(44px, 6.2vw, 84px); }
+  h2 { font-size: clamp(34px, 4.2vw, 56px); }
+  h3 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .lead { font-size: clamp(18px, 1.5vw, 21px); color: var(--muted); max-width: 34em; }
+  .muted { color: var(--muted); }
+
+  /* Phone frame around the real screenshots */
+  .phone { container-type: inline-size; position: relative; aspect-ratio: 1080 / 2424; border-radius: 34px; padding: 7px; background: #000; box-shadow: 0 0 0 1px var(--stroke), 0 40px 80px -30px rgba(0, 0, 0, .9); overflow: hidden; }
+  .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; transition: transform .5s ease; }
+  .phone:hover img { transform: scale(1.025); }
+
+  /* Hero */
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .hero h1 { margin-bottom: 24px; }
+  .hero .lead { margin-bottom: 36px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .chip { background: var(--raised); color: var(--text); border-radius: 6px; padding: 6px 14px; font-size: 15px; }
+  .hero .phone { width: min(340px, 100%); justify-self: center; }
+  .glow { position: relative; display: grid; place-items: center; }
+  .glow::before { content: ""; position: absolute; width: 120%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(4, 138, 129, .28), transparent 70%); z-index: -1; }
+
+  /* Hero entrance, once on load */
+  [data-enter] > * { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+  [data-enter] > *:nth-child(2) { animation-delay: .15s; }
+  .hero-text > * { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-text > *:nth-child(2) { animation-delay: .08s; }
+  .hero-text > *:nth-child(3) { animation-delay: .16s; }
+  .hero-text > *:nth-child(4) { animation-delay: .24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+  /* Screens row */
+  .stack { display: grid; gap: 48px; }
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; }
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .phones .phone { width: 100%; max-width: 270px; justify-self: center; }
+
+  /* Split: text plus two phones */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .split .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .points { list-style: none; padding: 0; display: grid; gap: 18px; margin-top: 32px; }
+  .points li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
+  .points .ico { width: 44px; height: 44px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; }
+  .points .ico svg { width: 20px; height: 20px; color: var(--text); }
+  .points p { color: var(--muted); font-size: 16px; }
+
+  /* Donation card, built like the app's bottom sheet */
+  .sheet { margin-top: 36px; background: var(--sheet); border: 1px solid var(--stroke); border-radius: 18px; padding: 28px; display: grid; gap: 18px; }
+  .price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .price strong { font-size: 44px; font-weight: 700; letter-spacing: -.02em; }
+  .price span { color: var(--muted); }
+  .badge { display: inline-flex; align-items: center; gap: 8px; align-self: start; justify-self: start; background: var(--teal-soft); color: #7FD3CC; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
+  .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+  .sheet .actions .btn { flex: 1 1 200px; }
+
+  /* Close */
+  .close { text-align: center; }
+  .close .wrap { display: grid; justify-items: center; gap: 28px; }
+  .close .mark { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 0 0 1px var(--stroke); }
+  .close .lead { margin-inline: auto; }
+  footer { border-top: 1px solid var(--surface); padding: 32px 0 40px; color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+  footer nav { gap: 24px; font-size: 15px; }
+  footer p { max-width: 44em; }
+
+  /* Recreated app screens: original art and invented titles, no third party images.
+     Sized in cqw so one screen scales with its phone; 1cqw is about 3.6dp on a 360dp phone. */
+  .scr { position: relative; height: 100%; border-radius: 28px; overflow: hidden; container-type: inline-size; background: var(--bg); color: #fff; font-size: 3.9cqw; line-height: 1.3; display: flex; flex-direction: column; user-select: none; }
+  .sb { display: flex; justify-content: space-between; align-items: center; height: 9cqw; padding: 0 6cqw; font-size: 3.6cqw; font-weight: 500; flex: none; position: relative; z-index: 2; }
+  .sb i { display: inline-flex; gap: 1.2cqw; }
+  .scr svg { fill: currentColor; }
+  .sb svg { width: 3.8cqw; height: 3.8cqw; }
+  .tb { display: flex; align-items: center; justify-content: space-between; height: 13cqw; padding: 0 4.4cqw; position: relative; z-index: 2; flex: none; }
+  .tb > b { font-size: 5.6cqw; font-weight: 700; }
+  .tb .mid { font-size: 4.4cqw; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 3cqw; }
+  .tb .r { display: flex; gap: 4cqw; align-items: center; }
+  .tb svg { width: 6cqw; height: 6cqw; }
+  .cb { width: 10cqw; height: 10cqw; border-radius: 50%; background: rgba(0, 0, 0, .45); display: grid; place-items: center; flex: none; }
+  .av { width: 8cqw; height: 8cqw; border-radius: 50%; background: linear-gradient(135deg, #048A81, #E9FFF9); }
+  .bn { flex: none; height: 16cqw; background: #000; display: flex; justify-content: space-around; align-items: center; padding-bottom: 3.4cqw; position: relative; z-index: 2; color: var(--dim); }
+  .bn svg { width: 6.6cqw; height: 6.6cqw; }
+  .bn .on { color: #fff; }
+  .scr::after { content: ""; position: absolute; bottom: 1.6cqw; left: 36%; right: 36%; height: 1cqw; border-radius: 1cqw; background: #fff; z-index: 5; }
+  .bd { flex: 1; min-height: 0; overflow: hidden; padding: 0 4.4cqw; position: relative; }
+  .ttl { font-size: 8.5cqw; font-weight: 700; letter-spacing: -.02em; margin: 4cqw 0; }
+  .h { font-size: 5.4cqw; font-weight: 700; margin: 5cqw 0 3cqw; display: flex; justify-content: space-between; align-items: center; }
+  .h svg { width: 5.5cqw; height: 5.5cqw; }
+  .row { display: flex; gap: 2.6cqw; margin-right: -4.4cqw; }
+  .pc { flex: none; width: 30cqw; min-width: 0; }
+  .pc > .art { aspect-ratio: 2 / 3; border-radius: 2cqw; }
+  .pc span { display: block; font-size: 3.1cqw; color: #ddd; margin-top: 1.6cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw 2.6cqw; }
+  .grid .pc { width: auto; }
+  .play { position: absolute; z-index: 1; left: 2.4cqw; bottom: 3.4cqw; width: 8cqw; height: 8cqw; border-radius: 50%; background: rgba(0, 0, 0, .55); border: .5cqw solid #fff; display: grid; place-items: center; }
+  .play svg { width: 4.4cqw; height: 4.4cqw; }
+  .prog { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: .9cqw; background: rgba(255, 255, 255, .25); }
+  .prog b { display: block; height: 100%; background: #fff; }
+  .top { display: flex; margin-right: -4.4cqw; }
+  .top .n { font-size: 30cqw; font-weight: 700; line-height: .8; color: transparent; -webkit-text-stroke: .5cqw #5A5A60; align-self: flex-end; margin-right: -3cqw; }
+  .search { height: 11cqw; border-radius: 2cqw; background: #2B2C30; display: flex; align-items: center; gap: 3cqw; padding: 0 4cqw; color: #A7A7A9; font-size: 3.9cqw; }
+  .search svg { width: 5cqw; height: 5cqw; color: #fff; }
+  .banner { position: absolute; left: 0; right: 0; top: 0; height: 118cqw; }
+  .banner > .art { position: absolute; inset: 0; }
+  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 11, 13, .5) 0, transparent 22%, transparent 50%, var(--bg) 100%); }
+  .cap { position: absolute; left: 0; right: 0; bottom: 5cqw; text-align: center; z-index: 1; }
+  .cap b { display: block; font-size: 7.5cqw; font-weight: 700; }
+  .cap small { font-size: 3.4cqw; color: #ddd; }
+  .dots { display: flex; gap: 1.2cqw; justify-content: center; margin-top: 2.4cqw; }
+  .dots i { width: 1.5cqw; height: 1.5cqw; border-radius: 50%; background: #777; }
+  .dots i:first-child { background: #fff; }
+  .dt { font-size: 7.6cqw; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+  .meta { font-size: 3.5cqw; color: #ddd; margin-top: 1.6cqw; }
+  .add { height: 12cqw; border-radius: 2cqw; background: #2A2A2E; display: flex; align-items: center; justify-content: center; gap: 2cqw; font-size: 4.4cqw; font-weight: 500; margin: 4.4cqw 0 0; }
+  .add svg { width: 5cqw; height: 5cqw; }
+  .syn { font-size: 3.5cqw; color: #ddd; line-height: 1.45; }
+  .chips { display: flex; flex-wrap: wrap; gap: 2cqw; margin-top: 3cqw; }
+  .chips i { font-style: normal; background: #2A2A2E; border-radius: 1.5cqw; padding: 1.6cqw 3cqw; font-size: 3.3cqw; color: #ddd; }
+  .ep { display: flex; align-items: center; gap: 3.4cqw; margin-bottom: 4cqw; }
+  .ep > .art { width: 36cqw; aspect-ratio: 16 / 9; border-radius: 2cqw; flex: none; }
+  .ep .play { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+  .ep .t { flex: 1; min-width: 0; }
+  .ep small { display: block; font-size: 2.8cqw; letter-spacing: .08em; color: #A7A7A9; }
+  .ep b { font-size: 4cqw; font-weight: 700; }
+  .ep > svg { width: 6cqw; height: 6cqw; color: #ddd; flex: none; }
+  .dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .62); z-index: 3; }
+  .sh { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; background: #141417; border-radius: 5.5cqw 5.5cqw 0 0; padding: 6.6cqw 5.5cqw 9cqw; }
+  .sh .t { font-size: 6.1cqw; font-weight: 700; }
+  .sh p { font-size: 4cqw; color: #C0C7CC; margin-top: 2cqw; line-height: 1.4; }
+  .code { margin: 2.6cqw 0 0 10.4cqw; height: 16cqw; background: #2A2A2E; border-radius: 3.3cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 4.4cqw; }
+  .code strong { font-family: ui-monospace, Menlo, monospace; font-size: 7cqw; letter-spacing: .2em; }
+  .code span { font-size: 3.9cqw; font-weight: 500; }
+  .steps { list-style: none; padding: 0; margin: 5cqw 0 0; display: grid; gap: 3.4cqw; font-size: 3.9cqw; }
+  .code + .steps { margin-top: 4cqw; }
+  .steps li { display: flex; gap: 3.2cqw; align-items: center; }
+  .steps i { flex: none; width: 7.2cqw; height: 7.2cqw; border-radius: 50%; background: #2A2A2E; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 3.6cqw; }
+  .sh .st { text-align: center; font-size: 3.8cqw; color: #C0C7CC; margin-top: 3.4cqw; }
+  .wbtn { margin-top: 4.4cqw; height: 13cqw; border-radius: 2.7cqw; background: #fff; color: #000; display: grid; place-items: center; font-size: 4.4cqw; font-weight: 600; }
+  .fld { margin-top: 3.6cqw; background: #2A2A2E; border-radius: 2.7cqw; padding: 2.6cqw 4cqw; display: grid; gap: .8cqw; }
+  .fld small { font-size: 3.2cqw; color: #A7A7A9; }
+  .fld b { font-size: 4.4cqw; font-weight: 600; }
+  .nt { display: flex; gap: 3.4cqw; align-items: center; margin-top: 3.4cqw; }
+  .nt > :first-child { width: 13cqw; height: 13cqw; flex: none; border-radius: 2cqw; overflow: hidden; }
+  .nt b { display: block; font-size: 3.7cqw; font-weight: 500; line-height: 1.3; }
+  .nt small { font-size: 3.2cqw; color: #A7A7A9; }
+  .pf { display: flex; align-items: center; gap: 4cqw; margin-top: 4cqw; }
+  .pf .ttl { margin: 0; }
+  .av.big { width: 16cqw; height: 16cqw; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2cqw; margin-top: 5cqw; }
+  .stats b { display: block; font-size: 5.6cqw; font-weight: 700; }
+  .stats small { font-size: 3.2cqw; color: #A7A7A9; }
+  .empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 10cqw; gap: 2cqw; }
+  .empty .ic { width: 14cqw; height: 14cqw; border-radius: 50%; background: #262626; display: grid; place-items: center; color: #C0C7CC; margin-bottom: 2cqw; }
+  .empty .ic svg { width: 6.5cqw; height: 6.5cqw; }
+  .empty b { font-size: 5cqw; }
+  .empty span { font-size: 3.8cqw; color: #A7A7A9; line-height: 1.4; }
+  /* Poster art: a sky, a sun or moon, and hills, a skyline or waves. */
+  .art { position: relative; overflow: hidden; background: linear-gradient(170deg, var(--a), var(--b)); }
+  .art::before { content: ""; position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; left: var(--x); top: var(--y); background: var(--s); box-shadow: 0 0 0 3cqw color-mix(in srgb, var(--s) 16%, transparent), 0 0 10cqw 4cqw color-mix(in srgb, var(--s) 35%, transparent); }
+  .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: var(--c); }
+  .art.hills::after { clip-path: polygon(0 38%, 14% 18%, 30% 42%, 50% 6%, 70% 36%, 86% 20%, 100% 32%, 100% 100%, 0 100%); }
+  .art.city::after { height: 52%; clip-path: polygon(0 55%, 9% 55%, 9% 30%, 19% 30%, 19% 48%, 27% 48%, 27% 8%, 38% 8%, 38% 40%, 47% 40%, 47% 22%, 58% 22%, 58% 52%, 66% 52%, 66% 0, 78% 0, 78% 36%, 88% 36%, 88% 18%, 100% 18%, 100% 100%, 0 100%); }
+  .art.sea::after { height: 38%; background: repeating-linear-gradient(180deg, var(--c) 0 9%, color-mix(in srgb, var(--c) 72%, #fff) 9% 11%); clip-path: polygon(0 14%, 12% 6%, 25% 14%, 37% 6%, 50% 14%, 62% 6%, 75% 14%, 87% 6%, 100% 14%, 100% 100%, 0 100%); }
+
+  @media (max-width: 960px) {
+    .hero .wrap, .split, .head { grid-template-columns: 1fr; }
+    .hero .phone { width: min(300px, 80vw); }
+    .split .duo { max-width: 560px; }
+    #source .duo { order: 2; }
+    section { min-height: auto; padding: 72px 0; }
+  }
+  @media (max-width: 640px) {
+    header nav a.link { display: none; }
+    .phones { grid-template-columns: repeat(3, 70vw); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-inline: -24px; padding-inline: 24px; }
+    .phones .phone { scroll-snap-align: center; }
+    .actions .btn { flex: 1 1 100%; }
+    .split .duo { gap: 14px; }
+    .phone { border-radius: 26px; padding: 5px; }
+    .phone img { border-radius: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Animity home">
+      <svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" fill="#000"/><path d="M48.60,31.40L59.40,31.40L39.96,74.60L29.16,74.60ZM55.42,46.56L60.82,34.56L78.84,74.60L68.04,74.60Z" fill="#fff"/></svg>
+      Animity
+    </a>
+    <nav aria-label="Main">
+      <a class="link" href="#screens">Screens</a>
+      <a class="link" href="#source">Source</a>
+      <a class="btn primary small" href="https://github.com/kl3jvi/animity/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>Your AniList account, as an Android app.</h1>
+        <p class="lead">Animity puts your anime list in a fast, dark app: browse each season, search every title and person, and update progress and scores in one tap. Free and open source.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/kl3jvi/animity/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Download the APK
+          </a>
+          <a class="btn tonal" href="https://github.com/kl3jvi/animity">Read the source</a>
+        </div>
+        <div class="facts">
+          <span class="chip">Version 1.3.0</span>
+          <span class="chip">Android 7.0 and up</span>
+          <span class="chip">MIT licensed</span>
+        </div>
+      </div>
+      <div class="glow" data-enter>
+        <div class="phone" data-screen="home" role="img" aria-label="Animity home screen with a featured series and the Continue Watching row"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap stack">
+      <div class="head">
+        <h2>Pick up where you stopped.</h2>
+        <p class="lead">The series you are watching sit at the top of home, a daily Top 10 sits under it, and search covers every title and person. Hearts in AniList show up as your Favorites.</p>
+      </div>
+      <div class="phones">
+        <div class="phone" data-screen="rails" role="img" aria-label="Home screen rows: Continue Watching, Top 10 today and picks based on a recent show"></div>
+        <div class="phone" data-screen="search" role="img" aria-label="Search screen with a grid of popular series"></div>
+        <div class="phone" data-screen="favorites" role="img" aria-label="Favorites screen with a grid of saved series"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="wrap split">
+      <div>
+        <h2>Every series on one page.</h2>
+        <p class="lead" style="margin-top:20px">Year, format, episode count and score up top, then the synopsis, the genres and links to the official streams AniList lists for it.</p>
+        <ul class="points">
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+            <div><h3>Add to My List</h3><p>One tap saves the series to your AniList account.</p></div>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+            <div><h3>Progress and score</h3><p>Set status, episodes watched and your score. AniList updates at once.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="duo">
+        <div class="phone" data-screen="details" role="img" aria-label="Series page with score, Add to My List, synopsis and genres"></div>
+        <div class="phone" data-screen="list" role="img" aria-label="My List sheet with status Watching, progress 7 of 12 and a score of 8.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="source">
+    <div class="wrap split">
+      <div class="duo">
+        <div class="phone" data-screen="profile" role="img" aria-label="Profile screen with watch stats and the Watching and Planning rows"></div>
+        <div class="phone" data-screen="activity" role="img" aria-label="Notifications screen with new episodes and follows from AniList"></div>
+      </div>
+      <div>
+        <span class="badge">Open source</span>
+        <h2 style="margin-top:18px">Every line of Animity is on GitHub.</h2>
+        <p class="lead" style="margin-top:20px">Read the code, build the app yourself or send a pull request. Animity is MIT licensed, ships with no video sources and keeps no data of its own: your list lives on AniList.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/kl3jvi/animity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+            Read the source
+          </a>
+          <a class="btn tonal" href="https://ko-fi.com/kl3jvi">Support development</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="get">
+    <div class="wrap">
+      <svg class="mark" viewBox="0 0 108 108" role="img" aria-label="Animity icon"><rect width="108" height="108" fill="#000"/><path d="M48.60,31.40L59.40,31.40L39.96,74.60L29.16,74.60ZM55.42,46.56L60.82,34.56L78.84,74.60L68.04,74.60Z" fill="#fff"/></svg>
+      <h2>Get Animity for Android.</h2>
+      <p class="lead">Download the APK from GitHub, open it on your phone and allow installs from your browser when Android asks. Then sign in with AniList.</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn primary" href="https://github.com/kl3jvi/animity/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Download version 1.3.0
+        </a>
+        <a class="btn tonal" href="https://discord.gg/eNuX9U57SM">Join the Discord</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Animity is not affiliated with AniList. It hosts no video and includes no video sources.</p>
+    <nav aria-label="Footer">
+      <a class="link" href="https://github.com/kl3jvi/animity">GitHub</a>
+      <a class="link" href="https://discord.gg/eNuX9U57SM">Discord</a>
+      <a class="link" href="https://ko-fi.com/kl3jvi">Support</a>
+    </nav>
+  </div>
+</footer>
+<script>
+// Draws the app screens inside each .phone[data-screen]. Titles, art and story text are invented.
+(() => {
+  const PAL = [["#F6B27A","#C4545B","#FFE3B0","#1E2433"],["#7FD3E8","#1F5F8B","#F4F1DE","#0E2F4A"],["#C9E4A6","#3E7D5A","#FFF6C9","#173B2C"],["#0F1B3D","#E0497A","#FFD1DC","#0B0B14"],["#FFD89B","#E07B39","#FFF3D6","#6B2F1A"],["#E8F1F8","#8FB3CF","#FFFFFF","#3B5873"],["#6FD6C7","#048A81","#E9FFF9","#05302D"],["#2B0F14","#B3263A","#FFB3A7","#12070A"],["#FFE7A3","#D4A017","#FFFFFF","#4A3605"],["#0D1321","#3A506B","#F0EBD8","#0B132B"]];
+  const MOT = ["hills", "city", "sea"];
+  const TITLES = ["Ninth Signal","Paper Moon Courier","Saltwind Academy","Glass Orchard","Ember Route","Hollow Satellite","The Quiet Blade","Neon Tide","Starfall Diner","Lantern Keepers","Tidebound","Cinder and Snow","Kite Season","Mirror Lake Club","Afterglow Express","Copper Fox","Moth and Lamp","Iron Garden","Rainline","Last Bell"];
+  const ICON = {
+    home: "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z",
+    explore: "M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm-5.5-2.5l7.51-3.49L17.5 6.5 9.99 9.99 6.5 17.5zm5.5-6.6a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2z",
+    heart: "M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z",
+    heartF: "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",
+    dl: "M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z",
+    bell: "M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 00-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z",
+    back: "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",
+    search: "M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
+    play: "M8 5v14l11-7z",
+    chev: "M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z",
+    plus: "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z",
+    wifi: "M12 21l11.5-14.3C23.05 6.36 18.6 3 12 3S.95 6.36.5 6.7L12 21z",
+    signal: "M2 22h20V2z",
+    battery: "M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z",
+  };
+  const svg = (n, cls = "") => `<svg viewBox="0 0 24 24" class="${cls}"><path d="${ICON[n]}"/></svg>`;
+  const art = (i, inner = "") => {
+    const [a, b, s, c] = PAL[i % PAL.length];
+    const x = [12, 55, 30, 62, 20, 48][i % 6], y = [14, 22, 30, 10, 26, 18][i % 6];
+    return `<div class="art ${MOT[i % 3]}" style="--a:${a};--b:${b};--s:${s};--c:${c};--x:${x}%;--y:${y}%">${inner}</div>`;
+  };
+  const poster = (i, label = TITLES[i % TITLES.length], inner = "") => `<div class="pc">${art(i, inner)}<span>${label}</span></div>`;
+  const sb = `<div class="sb"><span>9:41</span><i>${svg("wifi")}${svg("signal")}${svg("battery")}</i></div>`;
+  const nav = (on) => `<div class="bn">${["home", "explore", "heart", "dl"].map((n, i) => svg(i === on && n === "heart" ? "heartF" : n, i === on ? "on" : "")).join("")}</div>`;
+  const homeBar = `<div class="tb"><b>Animity</b><div class="r">${svg("bell")}<span class="av"></span></div></div>`;
+  const continueRow = `<div class="h">Continue Watching</div><div class="row">${[[1, "Episode 3", 60], [2, "Episode 8", 25], [4, "Episode 1", 8]]
+    .map(([i, e, p]) => poster(i, e, `<div class="play">${svg("play")}</div><div class="prog"><b style="width:${p}%"></b></div>`)).join("")}</div>`;
+  const detailsBar = (title = "") => `<div class="tb"><span class="cb">${svg("back")}</span>${title ? `<b class="mid">${title}</b>` : ""}<span class="cb">${svg("heart")}</span></div>`;
+  const chips = `<div class="chips"><i>Adventure</i><i>Drama</i><i>Mystery</i><i>Slice of Life</i></div>`;
+  const field = (label, value) => `<div class="fld"><small>${label}</small><b>${value}</b></div>`;
+  const stat = (n, label) => `<div><b>${n}</b><small>${label}</small></div>`;
+
+  const SCREENS = {
+    home: `<div class="banner">${art(3)}<div class="cap"><b>Ninth Signal</b><small>2025 · TV · 12 eps · 91%</small><div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div></div>${sb}${homeBar}<div class="bd"><div style="height:94cqw"></div>${continueRow}</div>${nav(0)}`,
+    rails: `${sb}${homeBar}<div class="bd">${continueRow}<div class="h">Top 10 today</div><div class="top">${[5, 7, 9].map((p, i) => `<span class="n">${i + 1}</span>${poster(p, TITLES[p])}`).join("")}</div><div class="h">Because you watched Glass Orchard ${svg("chev")}</div><div class="row">${[8, 10, 11].map((i) => poster(i)).join("")}</div></div>${nav(0)}`,
+    search: `${sb}<div class="bd"><div class="ttl">Search</div><div class="search">${svg("search")}Search anime and people</div><div class="h">Popular right now</div><div class="grid">${[0, 2, 4, 6, 8, 10, 12, 14, 16].map((i) => poster(i)).join("")}</div></div>${nav(1)}`,
+    favorites: `${sb}<div class="bd"><div class="ttl">Favorites</div><div class="grid">${[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 0, 2].map((i) => poster(i)).join("")}</div></div>${nav(2)}`,
+    details: `<div class="banner" style="height:112cqw">${art(1)}</div>${sb}${detailsBar()}<div class="bd"><div style="height:66cqw"></div><div class="dt">Paper Moon Courier</div><div class="meta">2024 · TV · 12 eps · 87% · FINISHED</div><div class="add">${svg("plus")}Add to My List</div><div class="h">Synopsis</div><p class="syn">A night courier who delivers letters by paper boat finds one addressed to herself, dated ten years from now. To learn who sent it, she has to finish a route nobody has run since the harbor lights went out.</p>${chips}</div>`,
+    list: `<div class="banner" style="height:112cqw">${art(1)}</div>${sb}${detailsBar()}<div class="bd"><div style="height:66cqw"></div><div class="dt">Paper Moon Courier</div><div class="meta">2024 · TV · 12 eps · 87% · FINISHED</div></div><div class="dim"></div><div class="sh"><div class="t">Paper Moon Courier</div>${field("Status", "Watching")}${field("Episode progress", "7 / 12")}${field("Score", "8.5")}<div class="wbtn">Save</div></div>`,
+    activity: `${sb}<div class="bd"><div class="ttl">Notifications</div>${[[3, "Episode 9 of Ninth Signal aired", "2h"], [5, "Hollow Satellite was added to your Planning list", "5h"], [9, "Episode 4 of Starfall Diner aired", "1d"], [13, "rin started following you", "2d"], [11, "Lantern Keepers season 2 was announced", "3d"], [7, "Episode 12 of Ember Route aired", "4d"]]
+      .map(([i, t, w]) => `<div class="nt">${art(i)}<div><b>${t}</b><small>${w} ago</small></div></div>`).join("")}</div>${nav(0)}`,
+    profile: `${sb}<div class="bd"><div class="pf"><span class="av big"></span><div class="ttl">mika</div></div><div class="stats">${stat(42, "Anime")}${stat(318, "Episodes")}${stat("5.4", "Days")}${stat("8.1", "Mean")}</div><div class="h">Watching</div><div class="row">${[1, 3, 5].map((i) => poster(i)).join("")}</div><div class="h">Planning</div><div class="row">${[7, 9, 11].map((i) => poster(i)).join("")}</div></div>${nav(3)}`,
+  };
+  document.querySelectorAll(".phone[data-screen]").forEach((el) => {
+    el.innerHTML = `<div class="scr" aria-hidden="true">${SCREENS[el.dataset.screen]}</div>`;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Animity mark: one band folded into an "A"; the gap shows where it crosses itself.
+     Also the themed (monochrome) icon. Source: assets/branding/animity-mark.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48.60,31.40L59.40,31.40L39.96,74.60L29.16,74.60ZM55.42,46.56L60.82,34.56L78.84,74.60L68.04,74.60Z" />
+</vector>

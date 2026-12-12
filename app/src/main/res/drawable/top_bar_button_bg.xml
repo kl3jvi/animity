@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark disc behind floating top-bar icons, so they read over any artwork. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/video_ripple">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#73000000" />
+        </shape>
+    </item>
+</ripple>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon: the Animity mark inside the 20dp live area of a 24dp icon.
+     Also used for OneSignal pushes via the ic_stat_onesignal_default alias. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="59.62"
+    android:viewportHeight="59.62">
+    <group
+        android:translateX="-24.19"
+        android:translateY="-23.19">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M48.60,31.40L59.40,31.40L39.96,74.60L29.16,74.60ZM55.42,46.56L60.82,34.56L78.84,74.60L68.04,74.60Z" />
+    </group>
+</vector>

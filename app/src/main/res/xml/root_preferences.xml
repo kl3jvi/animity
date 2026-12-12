@@ -1,0 +1,101 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/general">
+        <com.kl3jvi.animity.ui.widgets.CustomPreference
+            android:key="@string/check_for_update_key"
+            android:summary="Check for app updates to keep your app up to date with the latest features and improvements."
+            app:icon="@drawable/ic_downloading"
+            app:title="@string/check_for_update" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/player_settings">
+
+        <com.kl3jvi.animity.ui.widgets.AnimitySeekBarPreference
+            android:icon="@drawable/round_skip_next_24"
+            android:max="240"
+            app:defaultValue="85"
+            app:iconSpaceReserved="true"
+            app:key="@string/skip_delay"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            app:title="@string/signature_title" />
+
+        <com.kl3jvi.animity.ui.widgets.AnimitySeekBarPreference
+            android:max="60"
+            app:defaultValue="30"
+            app:key="@string/forward_seek"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            app:title="Seek Forward Time" />
+
+
+        <com.kl3jvi.animity.ui.widgets.AnimitySeekBarPreference
+            android:max="60"
+            app:defaultValue="15"
+            app:key="@string/backward_seek"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            app:title="Seek Backward Time" />
+
+        <com.kl3jvi.animity.ui.widgets.ColorSwitchPreferenceCompat
+            android:icon="@drawable/ic_pip"
+            android:summary="Continues playback in a miniature player on top of other apps"
+            app:defaultValue="false"
+            app:key="@string/pip"
+            app:title="Picture-inPicture" />
+
+        <com.kl3jvi.animity.ui.widgets.ColorSwitchPreferenceCompat
+            android:icon="@drawable/ic_round_add_circle_outline_24"
+            app:defaultValue="true"
+            app:key="@string/sync_watch_progress"
+            app:summary="@string/sync_progress_summary"
+            app:title="@string/sync_progress_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/provider_settings">
+
+        <com.kl3jvi.animity.ui.widgets.CustomPreference
+            android:key="@string/extensions_key"
+            android:summary="@string/extensions_summary"
+            app:icon="@drawable/ic_anime_provider"
+            app:title="@string/extensions_title" />
+
+        <com.kl3jvi.animity.ui.widgets.SelectorPreference
+            android:summary="Useful for bypassing ISP blocks"
+            android:title="Dns over HTTPS"
+            app:entries="@array/dns_entries"
+            app:entryValues="@array/dns_values"
+            app:key="@string/dns_provider" />
+
+    </PreferenceCategory>
+
+
+    <PreferenceCategory app:title="@string/episodes">
+        <com.kl3jvi.animity.ui.widgets.SelectorPreference
+            android:entries="@array/episode_entries"
+            android:entryValues="@array/episode_values"
+            android:key="@string/episode_chunk"
+            android:summary="Split your favorite episodes into smaller segments!"
+            app:icon="@drawable/line_weight"
+            app:title="Episode Breakdown" />
+
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/donation">
+        <com.kl3jvi.animity.ui.widgets.CustomPreference
+            android:key="@string/donation"
+            android:summary="kl3jvi"
+            app:icon="@drawable/baseline_paid_24"
+            app:title="@string/donate_creator" />
+
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/account">
+        <com.kl3jvi.animity.ui.widgets.CustomPreference
+            android:key="@string/log_out_key"
+            android:summary="@string/log_out_confirm_message"
+            app:icon="@drawable/ic_logout"
+            app:title="@string/log_out" />
+
+    </PreferenceCategory>
+</PreferenceScreen>

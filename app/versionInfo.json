@@ -1,0 +1,39 @@
+{
+    "Animity": {
+        "x86": {
+            "versionCode": 25,
+            "versionName": "1.3.0",
+            "direct_link": "https://github.com/kl3jvi/animity/releases/download/v1.3.0/Animity-v1.3.0-x86-release.apk",
+            "update_message": "New update available",
+            "apkSize": "7.69MB"
+        },
+        "armeabi_v7a": {
+            "versionCode": 25,
+            "versionName": "1.3.0",
+            "direct_link": "https://github.com/kl3jvi/animity/releases/download/v1.3.0/Animity-v1.3.0-armeabi-v7a-release.apk",
+            "update_message": "New update available",
+            "apkSize": "7.40MB"
+        },
+        "arm64_v8a": {
+            "versionCode": 25,
+            "versionName": "1.3.0",
+            "direct_link": "https://github.com/kl3jvi/animity/releases/download/v1.3.0/Animity-v1.3.0-arm64-v8a-release.apk",
+            "update_message": "New update available",
+            "apkSize": "7.64MB"
+        },
+        "x86_64": {
+            "versionCode": 25,
+            "versionName": "1.3.0",
+            "direct_link": "https://github.com/kl3jvi/animity/releases/download/v1.3.0/Animity-v1.3.0-x86_64-release.apk",
+            "update_message": "New update available",
+            "apkSize": "7.69MB"
+        },
+        "universal": {
+            "versionCode": 25,
+            "versionName": "1.3.0",
+            "direct_link": "https://github.com/kl3jvi/animity/releases/download/v1.3.0/Animity-v1.3.0-universal-release.apk",
+            "update_message": "New update available",
+            "apkSize": "10.09MB"
+        }
+    }
+}

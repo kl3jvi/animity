@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OneSignal picks its push small icon by this name; point it at the app's notification icon. -->
+    <drawable name="ic_stat_onesignal_default">@drawable/ic_notification_icon</drawable>
+</resources>

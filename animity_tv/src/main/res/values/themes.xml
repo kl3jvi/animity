@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.Animity" parent="Theme.AppCompat.DayNight.NoActionBar" />
+</resources>

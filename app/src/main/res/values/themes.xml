@@ -1,0 +1,532 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Animity" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryDark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/green_theme</item>
+        <item name="colorSecondaryVariant">@color/green_theme</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- Customize your theme here. -->
+        <item name="android:fontFamily">@font/animity</item>
+        <item name="android:textColorHint">@color/black</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:colorBackground">@color/colorPrimary</item>
+        <!--        color surface for material alert dialog-->
+        <item name="colorSurface">@color/background_color</item>
+        <item name="snackbarStyle">@style/Animity.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Animity.Snackbar.Text</item>
+        <item name="snackbarButtonStyle">@style/Animity.Snackbar.Button</item>
+    </style>
+
+    <!-- The theme's black android:textColor otherwise leaks into snackbar text. -->
+    <style name="Animity.Snackbar" parent="Widget.MaterialComponents.Snackbar">
+        <item name="backgroundTint">@color/button_secondary</item>
+        <item name="shapeAppearance">@style/Animity.Snackbar.Shape</item>
+    </style>
+
+    <style name="Animity.Snackbar.Shape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="Animity.Snackbar.Text" parent="Widget.MaterialComponents.Snackbar.TextView">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:alpha">1</item>
+    </style>
+
+    <style name="Animity.Snackbar.Button" parent="Widget.MaterialComponents.Button.TextButton.Snackbar">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Quiet, non-interactive genre tag on the details page. -->
+    <style name="GenreChip" parent="Widget.MaterialComponents.Chip.Action">
+        <item name="chipBackgroundColor">@color/button_secondary</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipCornerRadius">6dp</item>
+        <item name="chipMinHeight">30dp</item>
+        <item name="chipStartPadding">4dp</item>
+        <item name="chipEndPadding">4dp</item>
+        <item name="android:textColor">@color/grayTextColor</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="rippleColor">@android:color/transparent</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+    </style>
+
+    <!-- Episode range selector under the details header ("1 - 50", "51 - 100", ...). -->
+    <style name="EpisodeChunkTabs" parent="Widget.MaterialComponents.TabLayout">
+        <item name="android:background">@drawable/tab_divider_bg</item>
+        <item name="tabMode">scrollable</item>
+        <item name="tabGravity">start</item>
+        <item name="tabContentStart">0dp</item>
+        <item name="tabMinWidth">0dp</item>
+        <!-- Equal side padding keeps the underline centred on its label; the layout pulls
+             the row 12dp left so the first label lines up with the page edge. -->
+        <item name="tabPaddingStart">12dp</item>
+        <item name="tabPaddingEnd">12dp</item>
+        <item name="tabIndicatorColor">@color/white</item>
+        <item name="tabIndicatorHeight">2dp</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabRippleColor">@android:color/transparent</item>
+        <item name="tabTextColor">@color/gray_selected</item>
+        <item name="tabSelectedTextColor">@color/white</item>
+        <item name="tabTextAppearance">@style/TextAppearance.Animity.Tab</item>
+    </style>
+
+    <style name="TextAppearance.Animity.Tab" parent="TextAppearance.MaterialComponents.Button">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">@font/animity</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Large title at the top of a tab screen (Search, Favorites, Downloads). -->
+    <style name="PageTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="EpisodeThumbShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="Theme.Animity.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowTranslucentStatus">true</item>
+    </style>
+
+
+    <style name="Outlined" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="android:textColorHint">@color/background_color</item>
+        <item name="startIconTint">@color/background_color</item>
+        <item name="boxStrokeColor">@color/background_color</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="endIconTint">@color/background_color</item>
+    </style>
+
+    <style name="BottomSheet_Button" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/background_color</item>
+        <item name="boxStrokeColor">@color/background_color</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="Theme.Animity" parent="Base.Theme.Animity">
+        <item name="colorSurface">@color/background_color</item>
+    </style>
+
+    <style name="Theme.MySplash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/primaryBlackBackground</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.Animity</item>
+    </style>
+
+    <!-- MainActivity: edge-to-edge, toolbar lives in activity_main so screens can draw under the status bar. -->
+    <style name="Theme.MySplash.Main">
+        <item name="postSplashScreenTheme">@style/Theme.Animity.Main</item>
+    </style>
+
+    <style name="Theme.Animity.Main" parent="Theme.Animity">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Suffix">
+        <item name="android:height">54dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:layout_gravity">center</item>
+    </style>
+
+    <style name="ThemeOverlay.SearchView" parent="">
+        <item name="android:editTextColor">@color/white</item>
+        <item name="android:textColorHint">@color/grayTextColor</item>
+        <item name="closeIconTint">@color/white</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.Animity.FeedItem" parent="">
+        <item name="cornerSize">12dp</item>
+    </style>
+
+
+    <style name="VideoPlayer" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorProgress</item>
+        <item name="alertDialogTheme">@style/Animity.PlaybackDialog</item>
+        <item name="materialAlertDialogTheme">@style/Animity.PlaybackDialog</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <style name="Animity.PlaybackDialog" parent="LogOutDialog">
+        <item name="colorAccent">@color/green_theme</item>
+        <item name="colorSecondary">@color/green_theme</item>
+        <item name="textColorAlertDialogListItem">@color/white</item>
+        <item name="android:fontFamily">@font/animity</item>
+        <item name="shapeAppearanceOverlay">@style/Animity.PlaybackDialog.Shape</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/Animity.PlaybackDialog.Title</item>
+    </style>
+
+    <style name="Animity.PlaybackDialog.Shape" parent="LogOutDialog.Shape">
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <style name="Animity.PlaybackDialog.Title" parent="MaterialAlertDialog.MaterialComponents.Title.Text">
+        <item name="android:fontFamily">@font/animity</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MyCardView" parent="@style/Widget.MaterialComponents.CardView">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.MaterialCardView.Cut
+        </item>
+    </style>
+
+    <style name="MaterialThemeDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="colorAccent">@color/colorProgress</item>
+        <item name="android:windowBackground">@drawable/dialog_rounded_corner</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
+
+    <style name="TitleText">
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="TitleText.Large">
+        <item name="android:textSize">@dimen/text_14</item>
+    </style>
+
+    <style name="EpisodeNumber">
+        <item name="android:textSize">@dimen/text_12</item>
+    </style>
+
+
+    <style name="PostTitleDetailText">
+        <item name="drawableLeftCompat">@drawable/ic_person</item>
+        <item name="android:drawablePadding">@dimen/dimen_4</item>
+        <item name="drawableTint">@color/white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">@color/textColor</item>
+    </style>
+
+    <style name="PostAuthorDetailText">
+        <item name="drawableLeftCompat">@drawable/ic_person</item>
+        <item name="android:drawablePadding">@dimen/dimen_4</item>
+        <item name="drawableTint">@color/grayTextColor</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_marginTop">@dimen/dimen_8</item>
+    </style>
+
+    <style name="PostBodyText">
+        <item name="android:layout_marginTop">@dimen/dimen_16</item>
+        <item name="android:textColor">@color/textColor</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">@dimen/dimen_4</item>
+    </style>
+
+    <style name="ToolbarTitleTextAppearance" parent="TextAppearance.Design.CollapsingToolbar.Expanded">
+        <!--        <item name="android:textColor">@android:color/transparent</item>-->
+    </style>
+
+    <style name="NiceButton">
+        <item name="android:padding">5dp</item>
+        <item name="android:layout_marginStart">5dp</item>
+        <item name="android:layout_marginEnd">5dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">20dp</item>
+        <item name="cornerRadius">4dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="backgroundTint">@color/colorPrimaryLight</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:foreground">@drawable/outline_drawable</item>
+    </style>
+
+
+    <style name="WhiteButton" parent="NiceButton">
+        <item name="strokeColor">@color/iconGrayBackground</item>
+        <item name="backgroundTint">@color/textColor</item>
+        <item name="iconTint">@color/iconGrayBackground</item>
+        <item name="android:textColor">@color/iconGrayBackground</item>
+        <item name="rippleColor">@color/primaryBlackBackground</item>
+    </style>
+
+    <!-- Details: full-width white primary action and dark secondary action. -->
+    <style name="HeroPrimaryButton" parent="WhiteButton">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_marginStart">0dp</item>
+        <item name="android:layout_marginEnd">0dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="iconSize">22dp</item>
+        <item name="cornerRadius">6dp</item>
+        <item name="backgroundTint">@color/white</item>
+        <item name="iconTint">@color/black</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="HeroSecondaryButton" parent="NiceButton">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_marginStart">0dp</item>
+        <item name="android:layout_marginEnd">0dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="iconSize">22dp</item>
+        <item name="cornerRadius">6dp</item>
+        <item name="backgroundTint">@color/button_secondary</item>
+        <item name="iconTint">@color/white</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="rippleColor">@color/video_ripple</item>
+    </style>
+
+    <style name="CircleImage" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Search: neutral sort chips, white when on. -->
+    <style name="SortChip" parent="Widget.MaterialComponents.Chip.Filter">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipBackgroundColor">@color/sort_chip_bg</item>
+        <item name="android:textColor">@color/sort_chip_text</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipCornerRadius">18dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="rippleColor">@color/video_ripple</item>
+    </style>
+
+    <style name="HomeWordmark" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.03</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="Animity.NavLabel" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="Animity.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/nav_indicator</item>
+        <item name="android:width">48dp</item>
+        <item name="android:height">28dp</item>
+        <item name="marginHorizontal">4dp</item>
+        <item name="shapeAppearance">@style/Animity.NavIndicator.Shape</item>
+    </style>
+
+    <style name="Animity.NavIndicator.Shape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="GreenButton" parent="NiceButton">
+        <item name="strokeColor">@color/textColor</item>
+        <item name="backgroundTint">@color/green_theme</item>
+        <item name="iconTint">@color/white</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="rippleColor">@color/primaryBlackBackground</item>
+    </style>
+
+    <style name="SortButton" parent="NiceButton">
+        <item name="strokeColor">@color/textColor</item>
+        <item name="backgroundTint">#66048A81</item> <!-- Green theme color with some opacity -->
+        <item name="iconTint">@color/white</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="rippleColor">@color/primaryBlackBackground</item>
+        <item name="shapeAppearance">@style/SquareShapeAppearance
+        </item> <!-- Square shape with slightly rounded corners -->
+    </style>
+
+    <style name="SquareShapeAppearance" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item> <!-- Slightly rounded corners -->
+    </style>
+
+
+    <style name="ShapeAppearanceOverlay.MaterialCardView.Cut" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopRight">8dp</item>
+        <item name="cornerSizeTopLeft">8dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+    </style>
+
+
+    <style name="PreferenceScreen" parent="Theme.Animity">
+        <item name="android:textColor">@color/textColor</item>
+    </style>
+
+    <style name="Headline5">
+        <item name="android:textSize">@dimen/text_24</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Caption">
+        <item name="android:textSize">@dimen/text_12</item>
+        <item name="android:textColor">@color/textColor</item>
+    </style>
+
+    <style name="Headline6">
+        <item name="android:textSize">@dimen/text_20</item>
+        <item name="android:textColor">@color/textColor</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Body2">
+        <item name="android:textSize">@dimen/text_14</item>
+        <item name="android:textColor">@color/textColor</item>
+        <item name="maxLines">2</item>
+    </style>
+
+    <style name="DialogTheme" parent="Theme.Animity">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="windowActionBar">false</item>
+        <item name="textColorAlertDialogListItem">@color/background_color</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@drawable/shape_corner_16dp</item>
+    </style>
+
+    <style name="CustomAlertDialog" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="colorPrimary">@color/background_color</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorAccent">@color/green_theme</item>
+        <item name="buttonBarPositiveButtonStyle">@style/PositiveButtonStyle</item>
+        <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>
+    </style>
+
+    <style name="PositiveButtonStyle" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/green_theme</item>
+    </style>
+
+    <style name="NegativeButtonStyle" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/green_theme</item>
+    </style>
+
+    <!-- Log-out confirmation (Settings): dark surface, white actions. -->
+    <style name="LogOutDialog" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="colorSurface">@color/sheet_surface</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="colorPrimary">@color/white</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">@color/grayTextColor</item>
+        <item name="shapeAppearanceOverlay">@style/LogOutDialog.Shape</item>
+        <item name="buttonBarPositiveButtonStyle">@style/LogOutDialog.Button</item>
+        <item name="buttonBarNegativeButtonStyle">@style/LogOutDialog.Button</item>
+    </style>
+
+    <style name="LogOutDialog.Shape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="LogOutDialog.Button" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Overflow menu on the profile toolbars: the app theme's black textColor would vanish here. -->
+    <style name="ProfileMenuPopup" parent="ThemeOverlay.MaterialComponents.Dark">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:colorBackground">@color/button_secondary</item>
+    </style>
+    <!-- My List sheet: dark surface, rounded top corners. -->
+    <!-- Unlock downloads sheet: a numbered step. -->
+    <style name="UnlockStepNumber">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:background">@drawable/bg_step_number</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="UnlockStepText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="ThemeOverlay.Animity.ListSheet" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Animity.ListSheet</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="colorPrimary">@color/white</item>
+    </style>
+
+    <style name="Animity.ListSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">@color/sheet_surface</item>
+        <item name="shapeAppearanceOverlay">@style/Animity.ListSheet.Shape</item>
+    </style>
+
+    <style name="Animity.ListSheet.Shape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">20dp</item>
+        <item name="cornerSizeTopRight">20dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <!-- Back / favorite on the details top bar: 40dp icon on a dark disc. -->
+    <style name="DetailsTopBarButton">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/top_bar_button_bg</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <!-- Round dark −/+ buttons of the episode stepper. -->
+    <style name="StepperButton" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconTint">@color/white</item>
+        <item name="backgroundTint">@color/button_secondary</item>
+        <item name="cornerRadius">22dp</item>
+    </style>
+</resources>
