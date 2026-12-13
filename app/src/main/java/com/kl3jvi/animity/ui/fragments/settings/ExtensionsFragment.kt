@@ -1,9 +1,11 @@
 package com.kl3jvi.animity.ui.fragments.settings
 
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.EditText
 import android.widget.Toast
+import androidx.browser.customtabs.CustomTabsIntent
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -66,6 +68,11 @@ class ExtensionsFragment : PreferenceFragmentCompat() {
             val offer = available[id]
             val local = installed[id]
             extensions += item(offer?.name ?: local!!.name, status(offer, local)) { act(offer, local) }
+        }
+
+        val help = category(R.string.extensions_help)
+        help += item(getString(R.string.extensions_how_title), getString(R.string.extensions_how_summary)) {
+            CustomTabsIntent.Builder().build().launchUrl(requireContext(), Uri.parse(GUIDE_URL))
         }
     }
 
@@ -162,5 +169,10 @@ class ExtensionsFragment : PreferenceFragmentCompat() {
 
     private operator fun PreferenceCategory.plusAssign(preference: Preference) {
         addPreference(preference)
+    }
+
+    private companion object {
+        /** The website's Extensions section: what extensions are, adding a repository, the example. */
+        const val GUIDE_URL = "https://animity-app.netlify.app/#extensions"
     }
 }

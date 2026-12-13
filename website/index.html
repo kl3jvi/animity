@@ -35,6 +35,7 @@
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
   .wrap { width: var(--wrap); margin-inline: auto; }
+  main { overflow-x: clip; } /* the hero glow is wider than its column on narrow screens */
   .skip { position: absolute; left: 12px; top: -60px; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: var(--radius); z-index: 10; }
   .skip:focus { top: 12px; }
   :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
@@ -60,6 +61,8 @@
   .btn.tonal { background: var(--raised); color: var(--text); }
   .btn.tonal:hover { background: #34343A; }
   .btn.small { min-height: 44px; padding: 0 18px; font-size: 15px; }
+  button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  button.btn.small { font-size: 15px; }
 
   /* Sections: one screen each */
   section { min-height: calc(100svh - 68px); display: flex; align-items: center; padding: 72px 0; }
@@ -105,6 +108,7 @@
   /* Split: text plus two phones */
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
   .split .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .split > * { min-width: 0; } /* lets the long example URL shrink instead of widening the column */
   .points { list-style: none; padding: 0; display: grid; gap: 18px; margin-top: 32px; }
   .points li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
   .points .ico { width: 44px; height: 44px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; }
@@ -119,6 +123,12 @@
   .badge { display: inline-flex; align-items: center; gap: 8px; align-self: start; justify-self: start; background: var(--teal-soft); color: #7FD3CC; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
   .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
   .sheet .actions .btn { flex: 1 1 200px; }
+
+  /* Example repository URL with a copy button */
+  .repo { margin-top: 28px; display: flex; align-items: center; gap: 12px; background: var(--sheet); border: 1px solid var(--stroke); border-radius: 14px; padding: 8px 8px 8px 18px; }
+  .repo code { flex: 1; min-width: 0; font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .repo .btn { flex: none; }
+  .repo-note { margin-top: 10px; font-size: 15px; color: var(--dim); }
 
   /* Close */
   .close { text-align: center; }
@@ -220,6 +230,13 @@
   .empty .ic svg { width: 6.5cqw; height: 6.5cqw; }
   .empty b { font-size: 5cqw; }
   .empty span { font-size: 3.8cqw; color: #A7A7A9; line-height: 1.4; }
+  .cat { font-size: 3.6cqw; font-weight: 500; color: #048A81; margin: 6cqw 0 1cqw; }
+  .it { padding: 3cqw 0; }
+  .it b { display: block; font-size: 4.3cqw; font-weight: 500; }
+  .it small { display: block; font-size: 3.4cqw; color: #A7A7A9; margin-top: .6cqw; overflow-wrap: anywhere; }
+  .it.on small { color: #7FD3CC; }
+  .wbtn.inl { display: flex; gap: 2cqw; align-items: center; justify-content: center; }
+  .wbtn svg { width: 5cqw; height: 5cqw; }
   /* Poster art: a sky, a sun or moon, and hills, a skyline or waves. */
   .art { position: relative; overflow: hidden; background: linear-gradient(170deg, var(--a), var(--b)); }
   .art::before { content: ""; position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; left: var(--x); top: var(--y); background: var(--s); box-shadow: 0 0 0 3cqw color-mix(in srgb, var(--s) 16%, transparent), 0 0 10cqw 4cqw color-mix(in srgb, var(--s) 35%, transparent); }
@@ -261,6 +278,7 @@
     </a>
     <nav aria-label="Main">
       <a class="link" href="#screens">Screens</a>
+      <a class="link" href="#extensions">Extensions</a>
       <a class="link" href="#source">Source</a>
       <a class="btn primary small" href="https://github.com/kl3jvi/animity/releases/latest">Download</a>
     </nav>
@@ -325,6 +343,35 @@
       <div class="duo">
         <div class="phone" data-screen="details" role="img" aria-label="Series page with score, Add to My List, synopsis and genres"></div>
         <div class="phone" data-screen="list" role="img" aria-label="My List sheet with status Watching, progress 7 of 12 and a score of 8.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="extensions">
+    <div class="wrap split">
+      <div>
+        <span class="badge">Extensions</span>
+        <h2 style="margin-top:18px">Sources come from extensions you choose.</h2>
+        <p class="lead" style="margin-top:20px">Animity plays nothing on its own. Add a repository, install an extension, and its episodes appear on the series page. Each extension runs in a sandbox with no access to your AniList account or your files.</p>
+        <ul class="points">
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.66 0l3-3a4 4 0 00-5.66-5.66l-1 1M14 10a4 4 0 00-5.66 0l-3 3a4 4 0 005.66 5.66l1-1"/></svg></span>
+            <div><h3>Add a repository</h3><p>In Settings, open Extensions and paste a repository link from someone you trust.</p></div>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+            <div><h3>Install and play</h3><p>One tap installs an extension. Updates show up on the same screen.</p></div>
+          </li>
+        </ul>
+        <div class="repo">
+          <code id="example-repo">https://raw.githubusercontent.com/kl3jvi/animity/main/extensions/examples/index.json</code>
+          <button class="btn tonal small" type="button" data-copy="example-repo">Copy link</button>
+        </div>
+        <p class="repo-note">Our example plays early Japanese animation in the public domain from the Internet Archive. To write your own, <a href="https://github.com/kl3jvi/animity/blob/main/extensions/README.md" style="text-decoration:underline">read the extension guide</a>.</p>
+      </div>
+      <div class="duo">
+        <div class="phone" data-screen="extensions" role="img" aria-label="Extensions screen with one repository added and its extension installed"></div>
+        <div class="phone" data-screen="episodes" role="img" aria-label="Series page with a Play button and its list of episodes"></div>
       </div>
     </div>
   </section>
@@ -424,8 +471,24 @@
     list: `<div class="banner" style="height:112cqw">${art(1)}</div>${sb}${detailsBar()}<div class="bd"><div style="height:66cqw"></div><div class="dt">Paper Moon Courier</div><div class="meta">2024 · TV · 12 eps · 87% · FINISHED</div></div><div class="dim"></div><div class="sh"><div class="t">Paper Moon Courier</div>${field("Status", "Watching")}${field("Episode progress", "7 / 12")}${field("Score", "8.5")}<div class="wbtn">Save</div></div>`,
     activity: `${sb}<div class="bd"><div class="ttl">Notifications</div>${[[3, "Episode 9 of Ninth Signal aired", "2h"], [5, "Hollow Satellite was added to your Planning list", "5h"], [9, "Episode 4 of Starfall Diner aired", "1d"], [13, "rin started following you", "2d"], [11, "Lantern Keepers season 2 was announced", "3d"], [7, "Episode 12 of Ember Route aired", "4d"]]
       .map(([i, t, w]) => `<div class="nt">${art(i)}<div><b>${t}</b><small>${w} ago</small></div></div>`).join("")}</div>${nav(0)}`,
+    extensions: `${sb}<div class="tb"><span class="cb">${svg("back")}</span><b class="mid" style="text-align:left">Extensions</b><span style="width:10cqw"></span></div><div class="bd"><div class="cat">Repositories</div><div class="it"><b>Animity examples</b><small>raw.githubusercontent.com/kl3jvi/animity/main/extensions/examples/index.json</small></div><div class="it"><b>Add repository</b><small>Paste the URL of a repository's index.json</small></div><div class="cat">Extensions</div><div class="it on"><b>Internet Archive (public domain)</b><small>Installed · v1</small></div></div>${nav(0)}`,
+    episodes: `<div class="banner" style="height:96cqw">${art(9)}</div>${sb}${detailsBar()}<div class="bd"><div style="height:52cqw"></div><div class="dt">Lantern Keepers</div><div class="meta">1928 · TV · 4 eps · FINISHED</div><div class="wbtn inl">${svg("play")}Play episode 1</div><div class="h">4 Episodes</div>${[[9, "The first lamp"], [5, "Harbor at night"], [3, "Paper boats"], [1, "Morning bell"]]
+      .map(([i, t], n) => `<div class="ep">${art(i, `<div class="play">${svg("play")}</div>`)}<div class="t"><small>EPISODE ${n + 1}</small><b>${t}</b></div></div>`).join("")}</div>`,
     profile: `${sb}<div class="bd"><div class="pf"><span class="av big"></span><div class="ttl">mika</div></div><div class="stats">${stat(42, "Anime")}${stat(318, "Episodes")}${stat("5.4", "Days")}${stat("8.1", "Mean")}</div><div class="h">Watching</div><div class="row">${[1, 3, 5].map((i) => poster(i)).join("")}</div><div class="h">Planning</div><div class="row">${[7, 9, 11].map((i) => poster(i)).join("")}</div></div>${nav(3)}`,
   };
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const text = document.getElementById(button.dataset.copy).textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
+      } catch {
+        getSelection().selectAllChildren(document.getElementById(button.dataset.copy));
+        button.textContent = "Selected";
+      }
+      setTimeout(() => (button.textContent = "Copy link"), 2000);
+    });
+  });
   document.querySelectorAll(".phone[data-screen]").forEach((el) => {
     el.innerHTML = `<div class="scr" aria-hidden="true">${SCREENS[el.dataset.screen]}</div>`;
   });

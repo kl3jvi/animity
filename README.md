@@ -3,7 +3,7 @@
 <p align="center">An AniList client for Android.</p>
 <p align="center">
 <a href="https://github.com/kl3jvi/animity/releases/latest">Download</a> ·
-<a href="https://discord.gg/eNuX9U57SM">Discord</a> ·
+<a href="https://discord.gg/nCdBcegenu">Discord</a> ·
 <a href="https://ko-fi.com/kl3jvi">Support development</a>
 </p>
 
@@ -11,6 +11,7 @@
 <a href="https://github.com/kl3jvi/animity/releases"><img src="https://img.shields.io/github/v/release/kl3jvi/animity" alt="Latest release"></a>
 <a href="LICENSE"><img src="https://img.shields.io/github/license/kl3jvi/animity" alt="License"></a>
 <a href="https://github.com/kl3jvi/animity/stargazers"><img src="https://img.shields.io/github/stars/kl3jvi/animity" alt="Stars"></a>
+<a href="https://discord.gg/nCdBcegenu"><img src="https://img.shields.io/discord/744894305193164851?label=Discord" alt="Discord members online"></a>
 </p>
 
 Animity is a dark, fast client for your [AniList](https://anilist.co) account: browse each season,
@@ -33,6 +34,11 @@ account or files.
 To write one, see the [Extension SDK](extensions/README.md): the API, a template, a local test
 runner, and a working example that plays public domain animation from the Internet Archive.
 Apart from that example, this project does not make, host or endorse any extension.
+
+## Community
+
+Questions, ideas and help with extensions: join the [Animity Discord](https://discord.gg/nCdBcegenu).
+Bugs can also go to [GitHub issues](https://github.com/kl3jvi/animity/issues).
 
 ## Building
 
