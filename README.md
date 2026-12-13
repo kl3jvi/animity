@@ -28,8 +28,11 @@ search every title and person, and keep your list, progress, scores and favorite
 
 Animity ships with no video sources and hosts no content. Users can add third party extension
 repositories in Settings → Extensions. Extensions run in a sandbox with no access to the user's
-account or files. The extension API and tools for writing one are in [`extensions/`](extensions/README.md).
-This project does not make, host or endorse any extension.
+account or files.
+
+To write one, see the [Extension SDK](extensions/README.md): the API, a template, a local test
+runner, and a working example that plays public domain animation from the Internet Archive.
+Apart from that example, this project does not make, host or endorse any extension.
 
 ## Building
 

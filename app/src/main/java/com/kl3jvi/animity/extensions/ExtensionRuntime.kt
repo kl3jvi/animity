@@ -4,7 +4,6 @@ import android.util.Log
 import com.dokar.quickjs.QuickJs
 import com.dokar.quickjs.binding.define
 import com.google.gson.Gson
-import com.kl3jvi.animity.utils.JsUnpacker
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
@@ -70,8 +69,7 @@ constructor(
                     base?.resolve(args.getOrNull(1) as? String ?: "")?.toString()
                 }
                 function("unpack") { args ->
-                    val packed = args.getOrNull(0) as? String
-                    JsUnpacker(packed).takeIf { it.detect() }?.unpack()
+                    PackedScript.unpack(args.getOrNull(0) as? String)
                 }
                 function("log") { args -> Log.d("Extension:$id", (args.getOrNull(0) as? String).orEmpty().take(2000)) }
             }

@@ -101,6 +101,7 @@
     <string name="extensions_add_repository">Add repository</string>
     <string name="extensions_add_repository_summary">Paste the URL of a repository\'s index.json</string>
     <string name="extensions_add_repository_warning">Extensions run code from this repository on your phone. Animity keeps them in a sandbox with no access to your account or files, but only add repositories you trust.</string>
+    <string name="extensions_repository_label">Repository URL</string>
     <string name="extensions_repository_hint">https://example.com/index.json</string>
     <string name="extensions_add">Add</string>
     <string name="extensions_repository_added">Repository added</string>

@@ -1,0 +1,14 @@
+{
+  "name": "Animity examples",
+  "extensions": [
+    {
+      "id": "internet_archive",
+      "name": "Internet Archive (public domain)",
+      "version": 1,
+      "api": 1,
+      "lang": "ja",
+      "file": "internet-archive.js",
+      "sha256": "21609301a9ab2dea4153ebd47ccfb8ad4acedb66e6d8fd9cc7471bbd261f28fb"
+    }
+  ]
+}

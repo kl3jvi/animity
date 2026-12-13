@@ -1,9 +1,8 @@
 package com.kl3jvi.animity.ui.fragments.settings
 
 import android.os.Bundle
-import android.text.InputType
+import android.view.LayoutInflater
 import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -97,18 +96,11 @@ class ExtensionsFragment : PreferenceFragmentCompat() {
     }
 
     private fun askForRepo() {
-        val context = requireContext()
-        val input = EditText(context).apply {
-            hint = getString(R.string.extensions_repository_hint)
-            inputType = InputType.TYPE_TEXT_VARIATION_URI
-            isSingleLine = true
-        }
-        val padding = (20 * resources.displayMetrics.density).toInt()
-        val container = FrameLayout(context).apply {
-            setPadding(padding, 0, padding, 0)
-            addView(input)
-        }
-        MaterialAlertDialogBuilder(context, R.style.LogOutDialog)
+        val builder = MaterialAlertDialogBuilder(requireContext(), R.style.LogOutDialog)
+        // Inflated with the dialog's theme, so the field is light on the dark dialog.
+        val container = LayoutInflater.from(builder.context).inflate(R.layout.dialog_repository_input, null)
+        val input = container.findViewById<EditText>(R.id.repositoryInput)
+        builder
             .setTitle(R.string.extensions_add_repository)
             .setMessage(R.string.extensions_add_repository_warning)
             .setView(container)

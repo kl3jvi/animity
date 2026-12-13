@@ -127,29 +127,25 @@ function jsoupSelector(css) {
   return css.replace(/\[([^\]=~|^$*\s]+)/g, (_, name) => `[${name.replace(/(?<!\\):/g, "\\:")}`);
 }
 
-/** Dean Edwards' packer: `eval(function(p,a,c,k,e,d){...}('payload',radix,count,'words'.split('|')...))`. */
+/** Dean Edwards' packer, the same rules as the app's PackedScript.kt. */
 function unpack(source) {
   const js = String(source ?? "");
-  if (!/eval\(function\(p,a,c,k,e,[rd]/.test(js.replace(/ /g, ""))) return null;
-  const m = /\}\s*\('(.*)',\s*(.*?),\s*(\d+),\s*'(.*?)'\.split\('\|'\)/s.exec(js);
+  if (!js.includes("eval(function(p,a,c,k,e,")) return null;
+  const m = /\}\s*\(\s*(['"])((?:\\.|(?!\1)[^\\])*)\1\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(['"])((?:\\.|(?!\5)[^\\])*)\5\s*\.split\(\s*['"]\|['"]\s*\)/s.exec(js);
   if (!m) return null;
-  const payload = m[1].replace(/\\'/g, "'");
-  const radix = Number.parseInt(m[2], 10) || 36;
-  const words = m[4].split("|");
-  if (words.length !== Number(m[3])) return null;
-  const alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  const decode = (word) => {
-    if (radix <= 36) return Number.parseInt(word, radix);
+  const digits = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const radix = Number(m[3]);
+  if (radix < 2 || radix > digits.length) return null;
+  const unescape = (body) => body.replace(/\\(.)/gs, (_, c) => ({ n: "\n", r: "\r", t: "\t" })[c] ?? c);
+  const words = unescape(m[6]).split("|");
+  const decode = (token) => {
     let n = 0;
-    for (const ch of word) {
-      const digit = alphabet.indexOf(ch);
-      if (digit < 0 || digit >= radix) return NaN;
+    for (const ch of token) {
+      const digit = digits.indexOf(ch);
+      if (digit < 0 || digit >= radix) return -1;
       n = n * radix + digit;
     }
     return n;
   };
-  return payload.replace(/\b\w+\b/g, (word) => {
-    const value = words[decode(word)];
-    return value ? value : word;
-  });
+  return unescape(m[2]).replace(/\b\w+\b/g, (token) => words[decode(token)] || token);
 }
